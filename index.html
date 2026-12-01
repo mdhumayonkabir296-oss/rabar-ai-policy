@@ -170,7 +170,7 @@
                 </div>
                 <div>
                   <p class="text-xs text-slate-500">Email</p>
-                  <a id="emailLink" href="mailto:support@rabarai.com" class="font-medium text-slate-900 hover:underline">support@rabarai.com</a>
+                  <a id="emailLink" href="mailto:manijalali@gmail.com" class="font-medium text-slate-900 hover:underline">manijalali@gmail.com</a>
                 </div>
               </div>
               <button id="copyEmail" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-black active:bg-slate-800 transition w-full sm:w-auto">Copy Email</button>
@@ -230,7 +230,7 @@
   const copyBtn = document.getElementById('copyEmail');
   copyBtn?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('support@rabarai.com');
+      await navigator.clipboard.writeText('manijalali@gmail.com');
       const original = copyBtn.textContent;
       copyBtn.textContent = 'Copied!';
       copyBtn.classList.add('bg-emerald-600');
@@ -239,7 +239,7 @@
         copyBtn.classList.remove('bg-emerald-600');
       }, 1600);
     } catch(e) {
-      window.location.href = 'mailto:support@rabarai.com';
+      window.location.href = 'mailto:manijalali@gmail.com';
     }
   });
 </script>
