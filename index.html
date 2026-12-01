@@ -1,158 +1,448 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global Privacy Policy – RABAR AI Mobility Command</title>
-<meta name="description" content="Global Privacy Policy & Data Protection Charter for RABAR AI Mobility Command">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>html{scroll-behavior:smooth} .toc-active{color:#0f172a;font-weight:600}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071738">
+<title>RABAR AI - বাংলা ভয়েস</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+    background: #020617;
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Circuit Background */
+  .circuit-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: #061233;
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(212,175,55,0.12) 1px, transparent 0),
+      linear-gradient(90deg, rgba(212,175,55,0.08) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+    background-size: 32px 32px, 96px 96px, 96px 96px;
+  }
+  .circuit-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at 50% 20%, rgba(212,175,55,0.15), transparent 60%),
+                radial-gradient(800px circle at 80% 80%, rgba(30,64,175,0.2), transparent 60%);
+  }
+  .circuit-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23d4af37' stroke-opacity='0.07' stroke-width='1' fill='none'%3E%3Cpath d='M0 80h80v80h80v-80h80M0 240h160v-80m80 160V240h80v80h80'/%3E%3Ccircle cx='80' cy='80' r='3' fill='%23d4af37' fill-opacity='0.15'/%3E%3Ccircle cx='240' cy='160' r='3' fill='%23d4af37' fill-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(10,25,60,0.85) 0%, rgba(5,15,35,0.9) 100%);
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 28px;
+    padding: 32px 24px 28px;
+    box-shadow: 
+      0 25px 70px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 0 0 1px rgba(212,175,55,0.1);
+    backdrop-filter: blur(16px);
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(212,175,55,0.3);
+  }
+  header h1 span {
+    color: #f0c24b;
+    background: linear-gradient(180deg, #ffe9a3, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #9db0d0;
+    line-height: 1.5;
+  }
+
+  .mic-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 36px auto 20px;
+  }
+  #micBtn {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: radial-gradient(circle at 30% 25%, #ffe9a7 0%, #f0c24b 35%, #c9971c 70%, #8a6a12 100%);
+    box-shadow: 
+      0 0 40px rgba(240,194,75,0.4),
+      0 8px 24px rgba(0,0,0,0.5),
+      inset 0 4px 12px rgba(255,255,255,0.4),
+      inset 0 -6px 16px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    touch-action: manipulation;
+  }
+  #micBtn:active {
+    transform: scale(0.96);
+  }
+  #micBtn svg {
+    width: 56px;
+    height: 56px;
+    color: #1a1200;
+    filter: drop-shadow(0 1px 1px rgba(255,255,255,0.3));
+  }
+
+  .pulse-ring {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 2px solid #f0c24b;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #micBtn.listening .pulse-ring {
+    animation: pulse 1.6s cubic-bezier(0.4,0,0.6,1) infinite;
+  }
+  #micBtn.listening .pulse-ring:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  #micBtn.listening {
+    animation: listeningGlow 1.6s ease-in-out infinite;
+  }
+  @keyframes listeningGlow {
+    0%,100% { box-shadow: 0 0 40px rgba(240,194,75,0.5), 0 8px 24px rgba(0,0,0,0.5), inset 0 4px 12px rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 70px rgba(240,194,75,0.8), 0 8px 24px rgba(0,0,0,0.5), inset 0 4px 12px rgba(255,255,255,0.5); }
+  }
+
+  #status {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0c24b;
+    height: 24px;
+    margin-bottom: 18px;
+    transition: all 0.3s;
+  }
+  #status.listening {
+    color: #ffe9a7;
+    text-shadow: 0 0 12px rgba(240,194,75,0.6);
+  }
+
+  .transcript-box {
+    text-align: left;
+    min-height: 120px;
+  }
+  .user-text, .response-text {
+    background: rgba(2,8,23,0.6);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    display: none;
+    word-wrap: break-word;
+  }
+  .user-text {
+    border-left: 3px solid #f0c24b;
+    color: #cbd5e1;
+  }
+  .user-text.show { display: block; animation: slideUp 0.3s ease; }
+  .response-text {
+    border-left: 3px solid #3b82f6;
+    color: #e2e8f0;
+    background: rgba(30,58,138,0.2);
+  }
+  .response-text.show { display: block; animation: slideUp 0.4s ease; }
+  .response-text.typing::after {
+    content: '▌';
+    animation: blink 1s infinite;
+    color: #f0c24b;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink { 0%,50% {opacity:1} 51%,100%{opacity:0} }
+
+  .hint {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.4;
+    padding: 0 10px;
+  }
+
+  @media (max-width: 390px) {
+    .card { padding: 28px 18px; border-radius: 24px; }
+    header h1 { font-size: 32px; }
+    .mic-wrap { width: 120px; height: 120px; margin: 28px auto 16px; }
+    #micBtn svg { width: 48px; height: 48px; }
+  }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-<header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-slate-900 text-white grid place-items-center font-bold">R</div>
-      <div>
-        <div class="font-semibold leading-tight">RABAR AI MOBILITY COMMAND</div>
-        <div class="text-[11px] text-slate-500 -mt-0.5">Global Privacy Policy & Data Protection Charter</div>
-      </div>
+<body>
+<div class="circuit-bg"></div>
+<main class="container">
+  <div class="card">
+    <header>
+      <h1>RABAR <span>AI</span></h1>
+      <p class="subtitle">বলো: "রাবার, কালকের আবহাওয়া বলো"</p>
+    </header>
+
+    <div class="mic-wrap">
+      <button id="micBtn" aria-label="মাইক্রোফোন চালু করুন">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </button>
     </div>
-    <div class="text-xs text-slate-500">Version 1.0</div>
+
+    <div id="status">ট্যাপ করে বলুন</div>
+
+    <div class="transcript-box">
+      <div id="userText" class="user-text"></div>
+      <div id="responseText" class="response-text"></div>
+    </div>
+
+    <div class="hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>100% প্রাইভেট - আপনার ভয়েস ডিভাইসেই প্রসেস হয়</span>
+    </div>
   </div>
-</header>
 
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid lg:grid-cols-[260px_1fr] gap-8">
-  <aside class="hidden lg:block">
-    <div class="sticky top-24">
-      <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-3">Contents</h3>
-      <nav id="toc" class="space-y-1 text-sm"></nav>
-      <div class="mt-6 p-3 rounded-xl bg-white border border-slate-200">
-        <div class="text-xs text-slate-500">Official Email</div>
-        <a href="mailto:mdhumayonkabir296@gmail.com" class="text-sm font-medium text-slate-900 hover:underline break-all">mdhumayonkabir296@gmail.com</a>
-      </div>
-    </div>
-  </aside>
+  <footer>
+    RABAR AI Superapp - MVP 1 | Deployed by mdhumayonkabir296-oss
+  </footer>
+</main>
 
-  <article class="space-y-6">
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">GLOBAL PRIVACY POLICY & DATA PROTECTION CHARTER</h1>
-      <div class="mt-4 grid sm:grid-cols-3 gap-4 text-[14px]">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 text-xs">Version</div><div class="font-medium">1.0</div></div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 text-xs">Founder & Owner</div><div class="font-medium">Md Humayon Kabir</div></div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 text-xs">Official Email</div><div class="font-medium"><a href="mailto:mdhumayonkabir296@gmail.com" class="hover:underline">mdhumayonkabir296@gmail.com</a></div></div>
-      </div>
-      <p class="mt-3 text-sm text-slate-600">Official Address: New Purbachal City, Rupganj, Narayanganj, Bangladesh</p>
-    </section>
+<script>
+  const micBtn = document.getElementById('micBtn');
+  const statusEl = document.getElementById('status');
+  const userText = document.getElementById('userText');
+  const responseText = document.getElementById('responseText');
 
-    <section id="purpose" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">1. PURPOSE</h2>
-      <p class="mt-3 text-[15px] leading-7 text-slate-700">RABAR AI Mobility Command protects user personal data, identity, location, travel data, vehicle data and digital activities safely and responsibly.</p>
-      <ul class="mt-3 list-disc pl-5 space-y-1 text-[15px] text-slate-700">
-        <li>Protect user privacy</li>
-        <li>Prevent unauthorized use</li>
-        <li>Ensure consent and rights</li>
-        <li>Maintain data security in AI transport</li>
-        <li>Follow global data protection laws</li>
-      </ul>
-    </section>
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let isListening = false;
 
-    <section id="data-collected" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">2. DATA COLLECTED</h2>
-      <div class="mt-3 grid sm:grid-cols-2 gap-4 text-[15px]">
-        <div><h3 class="font-medium">A. Identity</h3><p class="text-slate-700">name, profile, email, login</p></div>
-        <div><h3 class="font-medium">B. Location</h3><p class="text-slate-700">current location (with permission), start/destination, routes</p></div>
-        <div><h3 class="font-medium">C. Vehicle</h3><p class="text-slate-700">registration, diagnostics, fuel/battery, maintenance</p></div>
-        <div><h3 class="font-medium">D. Travel & Booking</h3><p class="text-slate-700">history, tickets, schedules, payments</p></div>
-        <div class="sm:col-span-2"><h3 class="font-medium">E. Technical</h3><p class="text-slate-700">device type, logs, security records</p></div>
-      </div>
-    </section>
+  if (!SpeechRecognition) {
+    statusEl.textContent = 'Chrome ব্রাউজার ব্যবহার করুন';
+    micBtn.disabled = true;
+  } else {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'bn-BD';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
 
-    <section id="collection-rules" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">3. COLLECTION RULES</h2>
-      <ul class="mt-3 list-disc pl-5 space-y-1 text-[15px] text-slate-700">
-        <li>No unnecessary data</li>
-        <li>Clear purpose before collection</li>
-        <li>Explicit consent for location, mic, camera</li>
-        <li>Extra protection for sensitive data</li>
-      </ul>
-    </section>
+    recognition.onstart = () => {
+      isListening = true;
+      micBtn.classList.add('listening');
+      statusEl.classList.add('listening');
+      statusEl.textContent = 'শুনছি...';
+      userText.classList.remove('show');
+      responseText.classList.remove('show');
+      if (navigator.vibrate) navigator.vibrate(30);
+    };
 
-    <section id="use" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">4. USE OF DATA</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Account management, safe routing, vehicle analysis, booking, emergency coordination, fraud detection, service improvement, legal compliance.</p>
-    </section>
+    recognition.onend = () => {
+      isListening = false;
+      micBtn.classList.remove('listening');
+      statusEl.classList.remove('listening');
+      statusEl.textContent = 'ট্যাপ করে বলুন';
+    };
 
-    <section id="limits" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">5. LIMITS</h2>
-      <p class="mt-3 text-[15px] text-slate-700">RABAR AI will not misuse data, share location without consent, sell data for ads, or conduct illegal surveillance.</p>
-    </section>
+    recognition.onerror = (e) => {
+      statusEl.textContent = 'আবার চেষ্টা করুন';
+      console.error(e);
+    };
 
-    <section id="location" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">6. LOCATION PRIVACY</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Location sharing is permission-based. User can view/delete travel history subject to law.</p>
-    </section>
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript.trim();
+      userText.textContent = 'আপনি: ' + transcript;
+      userText.classList.add('show');
+      processIntent(transcript);
+    };
+  }
 
-    <section id="vehicle" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">7. VEHICLE SECURITY</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Identity and ownership verification required. Vehicle safety systems override AI commands.</p>
-    </section>
+  micBtn.addEventListener('click', () => {
+    if (!recognition) return;
+    if (isListening) {
+      recognition.stop();
+      return;
+    }
+    try {
+      speechSynthesis.cancel();
+      recognition.start();
+    } catch (err) {
+      console.error(err);
+    }
+  });
 
-    <section id="retention" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">8. RETENTION</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Data kept only as long as needed. Deleted or anonymized per policy.</p>
-    </section>
+  function toBengaliWeather(en) {
+    const s = en.toLowerCase();
+    const map = {
+      'sunny': 'রৌদ্রোজ্জ্বল',
+      'clear': 'পরিষ্কার আকাশ',
+      'partly cloudy': 'আংশিক মেঘলা',
+      'cloudy': 'মেঘলা',
+      'overcast': 'মেঘাচ্ছন্ন',
+      'mist': 'হালকা কুয়াশা',
+      'fog': 'ঘন কুয়াশা',
+      'patchy rain possible': 'বিক্ষিপ্ত বৃষ্টির সম্ভাবনা',
+      'patchy light rain': 'হালকা ছিটেফোঁটা বৃষ্টি',
+      'light rain': 'হালকা বৃষ্টি',
+      'moderate rain': 'মাঝারি বৃষ্টি',
+      'heavy rain': 'ভারী বৃষ্টি',
+      'light drizzle': 'হালকা গুঁড়ি গুঁড়ি',
+      'patchy light drizzle': 'হালকা গুঁড়ি গুঁড়ি বৃষ্টি',
+      'thundery': 'বজ্রসহ বৃষ্টি',
+      'thunderstorm': 'বজ্রঝড়',
+      'moderate or heavy': 'মাঝারি থেকে ভারী বৃষ্টি',
+      'light rain shower': 'হালকা বৃষ্টি',
+      'heavy rain at times': 'মাঝে মাঝে ভারী বৃষ্টি',
+      'rain': 'বৃষ্টি'
+    };
+    for (const k in map) {
+      if (s.includes(k)) return map[k];
+    }
+    return en;
+  }
 
-    <section id="security" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">9. SECURITY MEASURES</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Encryption, Secure Authentication, MFA, Access Control, Role-Based Permissions, Monitoring, Intrusion Detection, Secure Backup, Breach Response, Audits.</p>
-    </section>
+  async function getWeather() {
+    try {
+      statusEl.textContent = 'আবহাওয়া আনছি...';
+      const res = await fetch('https://wttr.in/Dhaka?format=j1');
+      const data = await res.json();
+      const tomorrow = data.weather[1];
+      const avgTemp = tomorrow.avgtempC;
+      const midday = tomorrow.hourly[4] || tomorrow.hourly[3];
+      const conditionEn = midday.weatherDesc[0].value;
+      const conditionBn = toBengaliWeather(conditionEn);
+      return `বস, কাল ঢাকায় আবহাওয়া থাকবে ${conditionBn}, তাপমাত্রা ${avgTemp} ডিগ্রি সেলসিয়াস`;
+    } catch (e) {
+      console.error(e);
+      return 'বস, আবহাওয়ার তথ্য আনতে সমস্যা হচ্ছে, পরে আবার চেষ্টা করুন';
+    }
+  }
 
-    <section id="third-parties" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">10. THIRD PARTIES</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Data shared only with: transport companies, aviation/rail authorities, payment providers, emergency services, authorized tech providers — with consent and contracts.</p>
-    </section>
+  async function processIntent(transcript) {
+    const t = transcript.toLowerCase();
+    let response = '';
 
-    <section id="emergency" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">11. EMERGENCY PRIVACY</h2>
-      <p class="mt-3 text-[15px] text-slate-700">In accidents, necessary data may be sent to authorized responders within legal limits.</p>
-    </section>
+    if (t.includes('আবহাও') || t.includes('আবহাওয়া') || t.includes('weather') || t.includes('আবহা')) {
+      response = await getWeather();
+    } else if (t.includes('আসসালাম') || t.includes('সালাম') || t.includes('হ্যালো') || t.includes('হেলো') || t.includes('hello')) {
+      response = 'ওয়ালাইকুম আসসালাম বস, আমি রাবার, আপনার জন্য রেডি';
+    } else if (t.includes('রাবার') || t.includes('কে তুমি') || t.includes('তোমার নাম')) {
+      response = 'বস, আমি রাবার এআই, আপনার ভয়েস অ্যাসিস্ট্যান্ট';
+    } else {
+      response = 'বস, আমি এখন শুধু আবহাওয়া বলতে পারি, পুরো ভার্সন আসছে';
+    }
 
-    <section id="rights" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">12. USER RIGHTS</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Know, access, correct, delete, withdraw consent, control location, object, data portability, complain.</p>
-    </section>
+    showResponse(response);
+    speakBn(response);
+    statusEl.textContent = 'ট্যাপ করে বলুন';
+  }
 
-    <section id="children" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">13. CHILDREN</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Special protection, parental consent, strict access control, no ads use.</p>
-    </section>
+  function showResponse(text) {
+    responseText.classList.add('show', 'typing');
+    responseText.textContent = '';
+    let i = 0;
+    const speed = 28;
+    const timer = setInterval(() => {
+      responseText.textContent += text.charAt(i);
+      i++;
+      if (i >= text.length) {
+        clearInterval(timer);
+        responseText.classList.remove('typing');
+      }
+    }, speed);
+  }
 
-    <section id="transfer" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">14. INTERNATIONAL TRANSFER</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Follow each country's laws, ensure legal basis and security.</p>
-    </section>
+  function speakBn(text) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'bn-BD';
+    utter.rate = 0.9;
+    utter.pitch = 1;
+    
+    const loadVoices = () => {
+      const voices = speechSynthesis.getVoices();
+      const bnVoice = voices.find(v => v.lang === 'bn-BD' || v.lang.toLowerCase().startsWith('bn'));
+      if (bnVoice) utter.voice = bnVoice;
+      speechSynthesis.speak(utter);
+    };
+    
+    if (speechSynthesis.getVoices().length === 0) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+      loadVoices();
+    }
+  }
 
-    <section id="breach" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">15. BREACH RESPONSE</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Secure systems, assess risk, notify authorities and users if required, prevent recurrence.</p>
-    </section>
-
-    <section id="governance" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">16. FOUNDER GOVERNANCE</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Founder: Md Humayon Kabir sets framework but cannot override legal privacy rights.</p>
-    </section>
-
-    <section id="by-design" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">17. PRIVACY BY DESIGN</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Minimum data, privacy by default, secure architecture, consent management.</p>
-    </section>
-
-    <section id="changes" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">18. CHANGES</h2>
-      <p class="mt-3 text-[15px] text-slate-700">Users notified of material changes, consent taken where required.</p>
-    </section>
-
-    <section id="contact" class="card scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">19. CONTACT</h2>
-      <div class="mt-3 flex flex
+  // Wake lock for mobile (optional)
+  if ('wakeLock' in navigator) {
+    document.addEventListener('click', async () => {
+      try { await navigator.wakeLock.request('screen'); } catch {}
+    }, { once: true });
+  }
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
